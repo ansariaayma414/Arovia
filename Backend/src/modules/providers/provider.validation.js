@@ -16,6 +16,7 @@ export const listProvidersQuerySchema = z.object({
   city: z.string().trim().max(100).optional(),
   area: z.string().trim().max(120).optional(),
   provider_type: providerTypeEnum.optional(),
+  
   verified: z.enum(['true', 'false']).optional(),
   q: z.string().trim().max(160).optional(),
   page: z.coerce.number().int().positive().optional(),
