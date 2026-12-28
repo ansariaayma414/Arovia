@@ -48,6 +48,7 @@ export async function createProviderProfile(userId, payload) {
 
   return rows[0];
 }
+
 export async function listProviders(query = {}) {
   const { page, limit, offset } = parsePagination(query);
   const conditions = ["p.is_active = TRUE"];

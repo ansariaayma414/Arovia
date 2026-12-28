@@ -1,3 +1,4 @@
+
 import { ApiError } from '../utils/ApiError.js';
 
 export const validate = (schema, source = 'body') => (req, _res, next) => {
@@ -12,6 +13,8 @@ export const validate = (schema, source = 'body') => (req, _res, next) => {
     return next(new ApiError(400, 'Validation failed', formattedErrors));
   }
 
-  req[source] = result.data;
+  req.validated ??= {};
+  req.validated[source] = result.data;
+
   next();
 };

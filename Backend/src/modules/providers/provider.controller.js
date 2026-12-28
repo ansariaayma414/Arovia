@@ -18,7 +18,7 @@ export const createMeProvider = asyncHandler(async (req, res) => {
   );
 });
 export const getProviders = asyncHandler(async (req, res) => {
-  const { items, meta } = await listProviders(req.query);
+  const { items, meta } = await listProviders(req.validated.query);
   return sendResponse(res, 200, "Providers fetched successfully", items, meta);
 });
 

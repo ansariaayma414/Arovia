@@ -6,6 +6,7 @@ import { pool } from "./src/config/db.js";
 // import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
 import router from "./src/modules/auth/auth.routes.js";
 import providerRouter from "./src/modules/providers/provider.routes.js";
+import adminRouter from "./src/modules/admin/admin.routes.js";
 
 const app = express();
 
@@ -37,5 +38,6 @@ app.get("/api/health", async (req, res, next) => {
 // app.use(errorHandler);
 app.use("/auth",router)
 app.use("/provider",providerRouter)
+app.use("/admin",adminRouter)
 
 export default app;

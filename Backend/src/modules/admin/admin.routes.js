@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { authenticate, authorize } from '../../middleware/auth.middleware.js';
-import { validate } from '../../middleware/validate.middleware.js';
+import { authenticate, authorize } from '../../middlewares/auth.middleware.js';
+import { validate } from '../../middlewares/validate.middleware.js';
 import {
   idParamSchema,
   listUsersQuerySchema,
@@ -16,30 +16,30 @@ import {
   patchProviderModeration,
 } from './admin.controller.js';
 
-const router = Router();
+const adminRouter = Router();
 
-router.use(authenticate, authorize('admin'));
+adminRouter.use(authenticate, authorize('admin'));
 
-router.get('/stats', getStats);
+adminRouter.get('/stats', getStats);
 
-router.get('/users', validate(listUsersQuerySchema, 'query'), getUsers);
-router.patch(
+adminRouter.get('/users', validate(listUsersQuerySchema, 'query'), getUsers);
+adminRouter.patch(
   '/users/:id/status',
   validate(idParamSchema, 'params'),
   validate(updateUserStatusSchema),
   patchUserStatus
 );
 
-router.get(
+adminRouter.get(
   '/providers',
   validate(listAdminProvidersQuerySchema, 'query'),
   getProvidersAdmin
 );
-router.patch(
+adminRouter.patch(
   '/providers/:id/moderation',
   validate(idParamSchema, 'params'),
   validate(updateProviderModerationSchema),
   patchProviderModeration
 );
 
-export default router;
+export default adminRouter;
