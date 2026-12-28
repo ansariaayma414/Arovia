@@ -4,7 +4,8 @@ import cookieParser from "cookie-parser";
 import { env } from "./src/config/env.js";
 import { pool } from "./src/config/db.js";
 // import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
-import signupRouter from "./src/modules/auth/signup.routes.js";
+import router from "./src/modules/auth/auth.routes.js";
+import providerRouter from "./src/modules/providers/provider.routes.js";
 
 const app = express();
 
@@ -34,7 +35,7 @@ app.get("/api/health", async (req, res, next) => {
 // Unknown routes & centralized error handler (must stay LAST)
 // app.use(notFoundHandler);
 // app.use(errorHandler);
-app.use("/signup",signupRouter)
-
+app.use("/auth",router)
+app.use("/provider",providerRouter)
 
 export default app;

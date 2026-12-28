@@ -1,18 +1,30 @@
-import dotenv from "dotenv"
+import dotenv from 'dotenv';
 
-dotenv.config()
+dotenv.config();
+
+const requiredEnv = ['DB_HOST', 'DB_USER', 'DB_NAME', 'JWT_SECRET'];
+
+for (const key of requiredEnv) {
+  if (!process.env[key]) {
+    throw new Error(`Missing required environment variable: ${key}`);
+  }
+}
 
 export const env = {
-    port:process.env.PORT || 5000,
-    nodeenv:process.env.NODE_ENV,
-    clientUrl:process.env.CLIENT_URL,
-    db:{
-        host:process.env.DB_HOST,
-        port:process.env.DB_PORT,
-        user:process.env.DB_USER,
-        password:process.env.DB_PASSWORD,
-        name:process.env.DB_NAME,
-       
-    }
-     
-}
+  nodeEnv: process.env.NODE_ENV || 'development',
+  isProd: process.env.NODE_ENV === 'production',
+  port: Number(process.env.PORT) || 5000,
+  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  db: {
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT) || 3306,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME,
+    connectionLimit: Number(process.env.DB_CONNECTION_LIMIT) || 10,
+  },
+  jwt: {
+    secret: process.env.JWT_SECRET,
+    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  },
+};
