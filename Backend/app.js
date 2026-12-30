@@ -9,6 +9,7 @@ import providerRouter from "./src/modules/providers/provider.routes.js";
 import adminRouter from "./src/modules/admin/admin.routes.js";
 import medicineRouter from "./src/modules/medicines/medicine.routes.js";
 import bloodRouter from "./src/modules/blood/blood.routes.js";
+import resourceRouter from "./src/modules/resources/resource.routes.js";
 
 const app = express();
 
@@ -43,5 +44,6 @@ app.use("/provider",providerRouter)
 app.use("/admin",adminRouter)
 app.use("/medicine",medicineRouter)
 app.use("/blood",bloodRouter)
+app.use("/resources",resourceRouter)
 
 export default app;
