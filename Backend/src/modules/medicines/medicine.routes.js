@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { authenticate, authorize } from '../../middleware/auth.middleware.js';
-import { validate } from '../../middleware/validate.middleware.js';
+import { authenticate, authorize } from '../../middlewares/auth.middleware.js';
+import { validate } from '../../middlewares/validate.middleware.js';
 import {
   medicineIdParamSchema,
   inventoryIdParamSchema,
@@ -19,18 +19,18 @@ import {
   removeMyInventory,
 } from './medicine.controller.js';
 
-const router = Router();
+const medicineRouter = Router();
 
 // Provider inventory routes (declared before /:id)
-router.get('/inventory/me', authenticate, authorize('provider'), getMyInventory);
-router.post(
+medicineRouter.get('/inventory/me', authenticate, authorize('provider'), getMyInventory);
+medicineRouter.post(
   '/inventory',
   authenticate,
   authorize('provider'),
   validate(upsertInventorySchema),
   upsertMyInventory
 );
-router.patch(
+medicineRouter.patch(
   '/inventory/:inventoryId',
   authenticate,
   authorize('provider'),
@@ -38,7 +38,7 @@ router.patch(
   validate(updateInventorySchema),
   patchMyInventory
 );
-router.delete(
+medicineRouter.delete(
   '/inventory/:inventoryId',
   authenticate,
   authorize('provider'),
@@ -47,14 +47,14 @@ router.delete(
 );
 
 // Master catalog routes
-router.get('/', validate(listMedicinesQuerySchema, 'query'), getMedicines);
-router.post(
+medicineRouter.get('/', validate(listMedicinesQuerySchema, 'query'), getMedicines);
+medicineRouter.post(
   '/',
   authenticate,
   authorize('admin', 'provider'),
   validate(createMedicineSchema),
   createMedicine
 );
-router.get('/:id', validate(medicineIdParamSchema, 'params'), getMedicineById);
+medicineRouter.get('/:id', validate(medicineIdParamSchema, 'params'), getMedicineById);
 
-export default router;
+export default medicineRouter;

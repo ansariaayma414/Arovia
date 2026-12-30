@@ -3,6 +3,8 @@ import { ApiError } from '../../utils/ApiError.js';
 import { parsePagination, buildPaginationMeta } from '../../utils/pagination.js';
 import { getProviderIdForUser } from '../providers/provider.service.js';
 
+// Fetch all the medicines according to the page number
+
 export async function listCatalogMedicines(query = {}) {
   const { page, limit, offset } = parsePagination(query);
   const conditions = ['1 = 1'];
@@ -55,6 +57,8 @@ export async function listCatalogMedicines(query = {}) {
   };
 }
 
+// Get the medicines with provider information
+
 export async function getMedicineWithProviders(medicineId) {
   const [meds] = await pool.execute(
     `SELECT id, name, generic_name, manufacturer, category, dosage_form,
@@ -84,6 +88,8 @@ export async function getMedicineWithProviders(medicineId) {
     providers,
   };
 }
+
+// Create a medicine or if the medicine not exists it creates newly medicine catalog 
 
 export async function createCatalogMedicine(payload) {
   const [result] = await pool.execute(
@@ -148,6 +154,8 @@ export async function addMedicineToProviderInventory(userId, payload) {
 
     let medicineId = payload.medicine_id;
 
+     // Test case 2: new medicine scenario
+     4112
     if (!medicineId && payload.medicine) {  // new medicine adding scenario
       const m = payload.medicine;
       const [existing] = await connection.execute(
@@ -159,7 +167,9 @@ export async function addMedicineToProviderInventory(userId, payload) {
 
       if (existing.length > 0) {
         medicineId = existing[0].id;
-      } else {
+      } 
+      
+      else {
         const [inserted] = await connection.execute(
           `INSERT INTO medicines (
              name, generic_name, manufacturer, category, dosage_form,
@@ -187,6 +197,8 @@ export async function addMedicineToProviderInventory(userId, payload) {
         throw new ApiError(404, 'Referenced medicine does not exist in the catalog.');
       }
     }
+
+    // Test case 1: Adding an existing medicine
 
     const isAvailable =
       payload.is_available !== undefined ? payload.is_available : payload.stock_quantity > 0;

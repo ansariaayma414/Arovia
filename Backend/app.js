@@ -7,6 +7,8 @@ import { pool } from "./src/config/db.js";
 import router from "./src/modules/auth/auth.routes.js";
 import providerRouter from "./src/modules/providers/provider.routes.js";
 import adminRouter from "./src/modules/admin/admin.routes.js";
+import medicineRouter from "./src/modules/medicines/medicine.routes.js";
+import bloodRouter from "./src/modules/blood/blood.routes.js";
 
 const app = express();
 
@@ -39,5 +41,7 @@ app.get("/api/health", async (req, res, next) => {
 app.use("/auth",router)
 app.use("/provider",providerRouter)
 app.use("/admin",adminRouter)
+app.use("/medicine",medicineRouter)
+app.use("/blood",bloodRouter)
 
 export default app;
