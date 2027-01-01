@@ -3,7 +3,6 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { env } from "./src/config/env.js";
 import { pool } from "./src/config/db.js";
-// import { errorHandler, notFoundHandler } from "./middlewares/error.middleware.js";
 import router from "./src/modules/auth/auth.routes.js";
 import providerRouter from "./src/modules/providers/provider.routes.js";
 import adminRouter from "./src/modules/admin/admin.routes.js";
@@ -36,14 +35,28 @@ app.get("/api/health", async (req, res, next) => {
   }
 });
 
-// Unknown routes & centralized error handler (must stay LAST)
-// app.use(notFoundHandler);
-// app.use(errorHandler);
+
 app.use("/auth",router)
-app.use("/provider",providerRouter)
+app.use("/providers",providerRouter)
 app.use("/admin",adminRouter)
-app.use("/medicine",medicineRouter)
+app.use("/medicines",medicineRouter)
 app.use("/blood",bloodRouter)
 app.use("/resources",resourceRouter)
 
+// Unknown routes & centralized error handler (must stay LAST)
+// 404 handler (for unknown routes)
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`,
+  });
+});
+
+// Error handler
+app.use((err, _req, res, _next) => {
+  res.status(err.statusCode || 500).json({
+    success: false,
+    message: err.message || 'Internal server error',
+  });
+});
 export default app;
